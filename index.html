@@ -1,912 +1,357 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adun's Pet Care</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adun's Pet Care</title>
 
-<!-- Font klasik: Playfair Display (judul), Lora (isi), Great Vibes (tulisan script) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font klasik: Playfair Display (judul), Lora (isi), Great Vibes (tulisan script) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
 
-<style>
-/* =====================================================
-   1. WARNA & PENGATURAN DASAR  (edit warna di sini)
-   ===================================================== */
-:root{
-  --cream:   #f4e8d0;   /* krem utama */
-  --ivory:   #fbf6e9;   /* putih gading */
-  --milk:    #c9a47d;   /* coklat susu */
-  --brown:   #7a4e2f;   /* coklat sedang */
-  --dark:    #3f2817;   /* coklat tua */
-  --gold:    #b8964f;   /* emas pudar */
-  --gold-soft:#d9c08a;
-  --blush:   #e9b7a0;   /* pink lembut untuk pipi kucing */
-  --shadow:  0 8px 24px rgba(63,40,23,.18);
-  --radius:  18px;
-  --nav-h:   76px;
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
 
-  /* Gambar latar landing page (opsional).
-     Ganti none dengan url("alamat-gambar-anda") jika ingin foto latar sendiri. */
-  --hero-image: none;
-}
+  <body>
+    <!-- Navigasi -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <!-- Tautan navigasi placeholder -->
+        <div class="nav-left">
+          <ul class="menu">
+            <li><a href="#">Tentang</a></li>
+            <li><a href="#">Layanan</a></li>
+            <li><a href="#">Produk</a></li>
+          </ul>
+        </div>
 
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Lora',Georgia,serif;
-  color:var(--dark);
-  background-color:var(--cream);
-  /* tekstur kertas tua (noise halus) */
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-    radial-gradient(ellipse at top, #f9f0dc 0%, #efe0c2 100%);
-  line-height:1.65;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:700}
-button{font-family:inherit;cursor:pointer}
-img{max-width:100%;display:block}
-svg.cat{display:block}
+        <!-- Logo toko -->
+        <a class="brand" href="#" aria-label="Adun's Pet Care">
+          <img src="assets/logo_toko.png" alt="Logo Adun's Pet Care" />
+        </a>
 
-/* =====================================================
-   2. NAVBAR
-   ===================================================== */
-.navbar{
-  position:fixed;top:0;left:0;right:0;z-index:50;
-  background:rgba(251,246,233,.94);
-  backdrop-filter:blur(6px);
-  border-bottom:2px solid var(--gold-soft);
-  box-shadow:0 4px 14px rgba(63,40,23,.12);
-}
-.nav-inner{
-  max-width:1180px;margin:0 auto;
-  min-height:var(--nav-h);
-  padding:8px 20px;
-  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
-  position:relative;
-}
-/* Nama toko di tengah navbar */
-.brand{
-  display:flex;align-items:center;gap:12px;cursor:pointer;
-  font-family:'Playfair Display',serif;font-weight:900;color:var(--brown);
-  font-size:1.9rem;background:none;border:none;justify-self:center;
-  white-space:nowrap;border-radius:10px;padding:2px 8px;
-  text-shadow:1px 2px 0 rgba(217,192,138,.6);
-}
-.brand svg{width:50px;height:50px;color:var(--milk)}
-
-.menu{display:flex;gap:6px;list-style:none}
-.menu button{
-  display:flex;align-items:center;gap:7px;
-  background:none;border:none;
-  padding:8px 14px;border-radius:10px;
-  font-size:1rem;color:var(--brown);
-  transition:background .3s,color .3s,transform .3s;
-}
-.menu button .paw{width:20px;height:20px;color:var(--gold);transition:transform .3s,color .3s}
-.menu button:hover{background:rgba(201,164,125,.22)}
-.menu button:hover .paw{transform:rotate(-15deg) scale(1.15)}
-.menu button.active{background:var(--brown);color:var(--ivory)}
-.menu button.active .paw{color:var(--gold-soft)}
-
-.nav-left{justify-self:start}
-.nav-right{justify-self:end;display:flex;align-items:center;gap:6px}
-#layanan{scroll-margin-top:calc(var(--nav-h) + 10px)}
-.cart-btn{
-  position:relative;background:var(--ivory);
-  border:2px solid var(--gold);color:var(--brown);
-  width:46px;height:46px;border-radius:10px;
-  display:grid;place-items:center;
-  transition:transform .3s,background .3s;
-}
-.cart-btn:hover{transform:scale(1.08);background:var(--cream)}
-.cart-btn svg{width:24px;height:24px}
-.cart-count{
-  position:absolute;top:-6px;right:-6px;
-  min-width:22px;height:22px;padding:0 5px;border-radius:11px;
-  background:var(--brown);color:var(--ivory);
-  font-size:.75rem;display:grid;place-items:center;
-  border:2px solid var(--ivory);
-}
-.cart-btn.bump{animation:bump .4s}
-@keyframes bump{50%{transform:scale(1.25)}}
-
-/* =====================================================
-   3. HALAMAN & TRANSISI
-   ===================================================== */
-.page{display:none}
-.page.active{display:block;animation:pageIn .7s ease both}
-@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-
-/* =====================================================
-   4. LANDING PAGE (HERO)
-   ===================================================== */
-.hero{
-  position:relative;min-height:100vh;
-  display:flex;align-items:center;justify-content:center;text-align:center;
-  padding:calc(var(--nav-h) + 60px) 20px 90px;
-  overflow:hidden;
-  background:
-    var(--hero-image),
-    radial-gradient(circle at 50% 38%, rgba(251,246,233,.95) 0%, rgba(244,232,208,.7) 45%, rgba(201,164,125,.55) 100%),
-    /* serat kayu lembut */
-    repeating-linear-gradient(92deg, rgba(122,78,47,.05) 0 2px, transparent 2px 14px);
-  background-size:cover;background-position:center;
-}
-/* bingkai vintage di sekeliling hero */
-.hero::before{
-  content:"";position:absolute;inset:calc(var(--nav-h) + 14px) 14px 14px 14px;
-  border:2px solid var(--nav-h);border-radius:24px;pointer-events:none;
-  box-shadow:inset 0 0 0 6px rgba(251,246,233,.5), inset 0 0 60px rgba(122,78,47,.15);
-}
-.hero-content{position:relative;z-index:2;max-width:1200px}
-
-/* Gradasi halus antara landing page dan halaman selanjutnya */
-.hero::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:260px;z-index:1;
-  pointer-events:none;
-  background:linear-gradient(to bottom,
-    rgba(243,230,203,0) 0%,
-    rgba(243,230,203,.55) 45%,
-    rgba(243,230,203,.92) 80%,
-    #f3e6cb 100%);
-}
-
-/* Teks "Welcome to" -> position:absolute, di atas judul */
-.title-wrap{position:relative;display:inline-block;padding-top:clamp(1.6rem,5vw,3.6rem)}
-.welcome{
-  position:absolute;top:-.3em;left:50%;line-height:1;
-  transform:translateX(-50%) rotate(-5deg);
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(2.4rem,7vw,4.8rem);
-  color:var(--milk);
-  white-space:nowrap;
-  text-shadow:1px 2px 0 rgba(251,246,233,.8);
-  opacity:0;animation:fadeUp 1s .3s ease forwards;
-}
-.hero h1{
-  font-size:clamp(3.4rem,13vw,9.5rem);
-  line-height:1.05;color:var(--dark);
-  letter-spacing:.01em;
-  text-shadow:2px 3px 0 rgba(217,192,138,.7);
-  opacity:0;animation:fadeUp 1s .6s ease forwards;
-}
-.hero h1 em{color:var(--brown);font-style:italic}
-.divider{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  margin:18px auto;color:var(--gold);
-  opacity:0;animation:fadeUp 1s .9s ease forwards;
-}
-.divider::before,.divider::after{content:"";width:min(90px,18vw);height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
-.divider::after{transform:scaleX(-1)}
-.divider svg{width:26px;height:26px}
-.tagline{
-  font-style:italic;font-size:clamp(1rem,2.6vw,1.3rem);color:var(--brown);
-  opacity:0;animation:fadeUp 1s 1s ease forwards;
-}
-.hero-actions{
-  margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
-  opacity:0;animation:fadeUp 1s 1.2s ease forwards;
-}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-
-.btn{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:12px 26px;border-radius:10px;
-  font-size:1rem;font-weight:600;
-  border:2px solid var(--brown);
-  background:var(--brown);color:var(--ivory);
-  box-shadow:0 4px 0 var(--dark);
-  transition:transform .2s,box-shadow .2s,background .3s;
-}
-.btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--dark)}
-.btn:active{transform:translateY(4px);box-shadow:none}
-.btn.ghost{background:var(--ivory);color:var(--brown);box-shadow:0 4px 0 var(--gold)}
-.btn.ghost:hover{box-shadow:0 2px 0 var(--gold)}
-.btn svg{width:20px;height:20px}
-
-/* kucing dekorasi di hero */
-.hero-cat{position:absolute;z-index:2;bottom:26px}
-.hero-cat.left{left:4%;width:clamp(110px,18vw,230px);color:#d2a97c;animation:floaty 5s ease-in-out infinite}
-.hero-cat.right{right:4%;width:clamp(130px,22vw,290px);color:#b98a62;animation:floaty 6s .8s ease-in-out infinite}
-.float-paw{position:absolute;color:var(--milk);opacity:.28;width:44px;height:44px;z-index:1}
-@keyframes floaty{50%{transform:translateY(-8px)}}
-
-/* =====================================================
-   5. BAGIAN UMUM
-   ===================================================== */
-.section{max-width:1180px;margin:0 auto;padding:60px 20px}
-.section-title{text-align:center;margin-bottom:38px;position:relative}
-.section-title .script{font-family:'Great Vibes',cursive;color:var(--milk);font-size:2rem;display:block;line-height:1}
-.section-title h2{font-size:clamp(1.8rem,5vw,2.8rem);color:var(--dark)}
-.section-title .orn{margin:10px auto 0;width:140px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.page-top{padding-top:calc(var(--nav-h) + 30px)}
-
-/* layanan */
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.service{
-  background:var(--ivory);border:2px solid var(--gold-soft);border-radius:var(--radius);
-  padding:26px 20px;text-align:center;
-  box-shadow:var(--shadow);
-  transition:transform .3s;
-}
-.service:hover{transform:translateY(-6px) rotate(-.5deg)}
-.service .ico{
-  width:62px;height:62px;margin:0 auto 12px;border-radius:50%;
-  background:var(--cream);border:2px dashed var(--gold);
-  display:grid;place-items:center;font-size:1.7rem;
-}
-.service h3{font-size:1.2rem;color:var(--brown);margin-bottom:6px}
-.service p{font-size:.93rem}
-
-/* tentang */
-.about{
-  display:grid;grid-template-columns:1fr 1.4fr;gap:34px;align-items:center;
-  background:rgba(251,246,233,.8);border:2px solid var(--gold-soft);
-  border-radius:26px;padding:34px;box-shadow:var(--shadow);
-}
-.about .cat-box{
-  background:var(--cream);border-radius:22px;border:2px solid var(--gold-soft);
-  padding:20px;color:#c79f78;
-}
-.about h3{font-size:1.7rem;color:var(--brown);margin-bottom:10px}
-.about p{margin-bottom:10px}
-@media(max-width:760px){.about{grid-template-columns:1fr;padding:22px}.about .cat-box{max-width:240px;margin:0 auto}}
-
-/* =====================================================
-   6. PRODUK
-   ===================================================== */
-.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:32px}
-.chip{
-  background:var(--ivory);border:2px solid var(--gold-soft);color:var(--brown);
-  padding:7px 20px;border-radius:10px;font-size:.95rem;transition:all .3s;
-}
-.chip:hover{border-color:var(--brown)}
-.chip.active{background:var(--brown);color:var(--ivory);border-color:var(--brown)}
-
-.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
-.card{
-  background:var(--ivory);
-  border:2px solid var(--milk);
-  border-radius:var(--radius);
-  box-shadow:var(--shadow);
-  overflow:hidden;cursor:pointer;
-  display:flex;flex-direction:column;
-  transition:transform .35s,box-shadow .35s;
-  animation:pageIn .6s ease both;
-  position:relative;
-}
-.card::after{ /* bingkai dalam tipis */
-  content:"";position:absolute;inset:6px;border:1px solid var(--gold-soft);border-radius:13px;pointer-events:none;
-}
-.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(63,40,23,.25)}
-.card .img{aspect-ratio:4/3;overflow:hidden;background:var(--cream);margin:10px 10px 0;border-radius:12px}
-.card img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(.85) contrast(.95);transition:transform .5s}
-.card:hover img{transform:scale(1.06)}
-.card .body{padding:14px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card .cat-tag{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.card h3{font-size:1.15rem;color:var(--dark)}
-.card .desc{font-size:.88rem;color:#6b5240;flex:1}
-.card .price{font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;color:var(--brown)}
-.card .btn{width:100%;justify-content:center;padding:10px;font-size:.95rem;margin-top:6px}
-
-/* =====================================================
-   7. TESTIMONI
-   ===================================================== */
-.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
-.testi{
-  position:relative;background:var(--ivory);
-  border:2px solid var(--milk);border-radius:22px;
-  padding:34px 26px 26px;box-shadow:var(--shadow);
-  transition:transform .3s;
-}
-.testi:nth-child(odd){transform:rotate(-.6deg)}
-.testi:nth-child(even){transform:rotate(.6deg)}
-.testi:hover{transform:rotate(0) translateY(-5px)}
-.testi::before{
-  content:"“";position:absolute;top:-6px;left:18px;
-  font-family:'Playfair Display',serif;font-size:5rem;line-height:1;color:var(--gold-soft);
-}
-.testi .stars{color:var(--gold);letter-spacing:3px;font-size:1.15rem;margin-bottom:8px}
-.testi .stars .off{color:#dccaa4}
-.testi p{font-style:italic;margin-bottom:16px}
-.testi .who{display:flex;align-items:center;gap:12px}
-.testi .avatar{
-  width:44px;height:44px;border-radius:50%;
-  background:var(--cream);border:2px solid var(--gold);
-  display:grid;place-items:center;color:var(--milk);
-}
-.testi .avatar svg{width:30px;height:30px}
-.testi .who strong{display:block;font-family:'Playfair Display',serif;color:var(--brown)}
-.testi .who small{color:#8b7360}
-.testi .corner{position:absolute;width:54px;height:54px;color:var(--milk);opacity:.55}
-.testi .corner.tr{top:-18px;right:14px;transform:rotate(8deg)}
-.testi .corner.bl{bottom:-16px;right:20px;transform:rotate(-6deg)}
-
-/* =====================================================
-   8. KERANJANG (DRAWER)
-   ===================================================== */
-.overlay{
-  position:fixed;inset:0;background:rgba(63,40,23,.5);z-index:90;
-  opacity:0;pointer-events:none;transition:opacity .4s;
-}
-.overlay.show{opacity:1;pointer-events:auto}
-.drawer{
-  position:fixed;top:0;right:0;bottom:0;z-index:100;
-  width:min(430px,100%);
-  background:var(--ivory);
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  border-left:3px solid var(--gold);
-  box-shadow:-10px 0 30px rgba(63,40,23,.3);
-  display:flex;flex-direction:column;
-  transform:translateX(105%);
-  transition:transform .5s cubic-bezier(.2,.8,.2,1);
-}
-.drawer.open{transform:none}
-.drawer-head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px 22px;border-bottom:2px dashed var(--gold-soft);
-}
-.drawer-head h3{font-size:1.4rem;color:var(--brown)}
-.close{
-  background:var(--cream);border:2px solid var(--gold);color:var(--brown);
-  width:36px;height:36px;border-radius:10px;font-size:1.2rem;line-height:1;
-}
-.drawer-body{flex:1;overflow-y:auto;padding:16px 22px}
-.empty{text-align:center;padding:30px 10px;color:#8b7360}
-.empty svg{width:130px;margin:0 auto 10px;color:#cfae88}
-.item{
-  display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;
-  padding:12px 0;border-bottom:1px solid var(--gold-soft);
-}
-.item img{width:62px;height:62px;object-fit:cover;border-radius:10px;border:2px solid var(--gold-soft);filter:sepia(.3)}
-.item h4{font-family:'Playfair Display',serif;font-size:.98rem;line-height:1.25;color:var(--dark)}
-.item .p{font-size:.85rem;color:var(--brown)}
-.qty{display:flex;align-items:center;gap:6px;margin-top:5px}
-.qty button{
-  width:28px;height:28px;border-radius:10px;
-  border:1.5px solid var(--brown);background:var(--cream);color:var(--brown);line-height:1;
-}
-.qty span{min-width:20px;text-align:center;font-weight:600}
-.item .rm{background:none;border:none;color:#a2593c;font-size:1.1rem}
-.drawer-foot{padding:16px 22px 22px;border-top:2px dashed var(--gold-soft);background:rgba(244,232,208,.6)}
-.drawer-foot input,.drawer-foot textarea{
-  width:100%;margin-bottom:8px;padding:9px 12px;
-  border:1.5px solid var(--milk);border-radius:10px;
-  background:var(--ivory);font-family:inherit;font-size:.92rem;color:var(--dark);
-}
-.drawer-foot textarea{resize:none;height:54px}
-.total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 12px;font-size:1.05rem}
-.total strong{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown)}
-.btn.wa{width:100%;justify-content:center;background:#5e7a4a;border-color:#4b6339;box-shadow:0 4px 0 #3b4f2c}
-.btn.wa:hover{box-shadow:0 2px 0 #3b4f2c}
-.btn.wa[disabled]{opacity:.5;pointer-events:none}
-.clear{display:block;margin:10px auto 0;background:none;border:none;color:#8b7360;text-decoration:underline;font-size:.85rem}
-
-/* notifikasi kecil (toast) */
-.toast{
-  position:fixed;left:50%;bottom:28px;z-index:120;
-  transform:translate(-50%,30px);opacity:0;
-  background:var(--dark);color:var(--ivory);
-  padding:12px 22px;border-radius:30px;border:2px solid var(--gold);
-  box-shadow:var(--shadow);font-size:.95rem;
-  display:flex;align-items:center;gap:8px;
-  transition:all .4s;pointer-events:none;max-width:90vw;
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.toast svg{width:20px;height:20px;color:var(--gold-soft);flex-shrink:0}
-
-/* footer */
-footer{
-  margin-top:30px;text-align:center;padding:36px 20px 40px;
-  background:var(--dark);color:var(--cream);
-  border-top:4px double var(--gold);
-}
-footer svg.cat{width:70px;margin:-72px auto 8px;color:#b98a62}
-footer .script{font-family:'Great Vibes',cursive;font-size:1.8rem;color:var(--gold-soft)}
-footer small{opacity:.75}
-
-/* =====================================================
-   9. RESPONSIF (HP)
-   ===================================================== */
-@media(max-width:1000px){
-  .brand{font-size:1.5rem}
-  .brand svg{width:40px;height:40px}
-  .menu button{padding:8px 9px;font-size:.9rem;gap:5px}
-  .menu button .paw{width:16px;height:16px}
-}
-@media(max-width:700px){
-  :root{--nav-h:104px}
-  .nav-inner{grid-template-columns:1fr 1fr;gap:2px 6px;padding:8px 10px 6px}
-  .brand{grid-column:1 / -1;justify-self:center;font-size:1.5rem}
-  .brand svg{width:34px;height:34px}
-  .nav-left{justify-self:center}
-  .nav-right{display:contents}
-  .nav-right .menu{justify-self:center}
-  .cart-btn{position:absolute;top:8px;right:10px;width:40px;height:40px}
-  .menu button{padding:6px 8px;font-size:.84rem;gap:4px}
-  .menu button .paw{width:15px;height:15px}
-  .hero{padding-bottom:150px}
-  .hero-cat{bottom:18px}
-  .hero::before{inset:calc(var(--nav-h) + 8px) 8px 8px 8px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-
-<body>
-
-<!-- =====================================================
-     KUMPULAN GAMBAR (SVG) - kucing, tapak kaki, keranjang
-     Dipakai berulang dengan <use href="#id">. Warna kucing
-     mengikuti properti CSS "color" dari elemen induknya.
-     ===================================================== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- Tapak kaki kucing -->
-  <symbol id="paw" viewBox="0 0 64 64">
-    <g fill="currentColor">
-      <path d="M32 31c-8.5 0-16 8-16 15 0 5.5 4.5 8.5 9.500 7.500 3-.6 4.500-2 6.500-2s3.500 1.400 6.500 2c5 1 9.500-2 9.500-7.500 0-7-7.500-15-16-15z"/>
-      <ellipse cx="12" cy="29" rx="6" ry="8" transform="rotate(-18 12 29)"/>
-      <ellipse cx="25" cy="15" rx="6.500" ry="9" transform="rotate(-6 25 15)"/>
-      <ellipse cx="39" cy="15" rx="6.500" ry="9" transform="rotate(6 39 15)"/>
-      <ellipse cx="52" cy="29" rx="6" ry="8" transform="rotate(18 52 29)"/>
-    </g>
-  </symbol>
-
-  <!-- Keranjang -->
-  <symbol id="basket" viewBox="0 0 24 24">
-    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 4h2.500l2.200 10.500a1.500 1.500 0 0 0 1.500 1.200h8.200a1.500 1.500 0 0 0 1.500-1.100L20.500 8H6.300"/>
-      <circle cx="9.500" cy="19.500" r="1.300"/><circle cx="17" cy="19.500" r="1.300"/>
-    </g>
-  </symbol>
-
-  <!-- Kucing duduk (badan mengikuti currentColor) -->
-  <symbol id="cat-sit" viewBox="0 0 200 230">
-    <path d="M150 196 C198 200 205 140 172 128" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
-    <ellipse cx="100" cy="168" rx="54" ry="52" fill="currentColor"/>
-    <ellipse cx="100" cy="176" rx="30" ry="36" fill="#fbf1dc" opacity=".75"/>
-    <ellipse cx="78" cy="214" rx="20" ry="11" fill="currentColor"/>
-    <ellipse cx="122" cy="214" rx="20" ry="11" fill="currentColor"/>
-    <path d="M60 64 L55 18 L96 46 Z" fill="currentColor"/>
-    <path d="M140 64 L145 18 L104 46 Z" fill="currentColor"/>
-    <path d="M65 56 L62 32 L84 47 Z" fill="#e9b7a0"/>
-    <path d="M135 56 L138 32 L116 47 Z" fill="#e9b7a0"/>
-    <circle cx="100" cy="88" r="47" fill="currentColor"/>
-    <!-- belang di dahi -->
-    <path d="M100 42 V58 M88 45 L90 58 M112 45 L110 58" stroke="#3f2817" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
-    <!-- mata terpejam bahagia -->
-    <path d="M71 88 Q79 98 87 88" fill="none" stroke="#3f2817" stroke-width="3.500" stroke-linecap="round"/>
-    <path d="M113 88 Q121 98 129 88" fill="none" stroke="#3f2817" stroke-width="3.500" stroke-linecap="round"/>
-    <circle cx="68" cy="102" r="8" fill="#e9b7a0" opacity=".7"/>
-    <circle cx="132" cy="102" r="8" fill="#e9b7a0" opacity=".7"/>
-    <path d="M95 100 H105 L100 107 Z" fill="#c9786a"/>
-    <path d="M100 107 Q95 114 89 110 M100 107 Q105 114 111 110" fill="none" stroke="#3f2817" stroke-width="2.500" stroke-linecap="round"/>
-    <path d="M62 100 L38 95 M62 106 L38 110 M138 100 L162 95 M138 106 L162 110" stroke="#3f2817" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
-  </symbol>
-
-  <!-- Kucing meringkuk tidur -->
-  <symbol id="cat-sleep" viewBox="0 0 260 170">
-    <path d="M205 140 C255 150 262 100 225 92" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
-    <ellipse cx="130" cy="112" rx="104" ry="50" fill="currentColor"/>
-    <ellipse cx="130" cy="136" rx="80" ry="22" fill="#fbf1dc" opacity=".35"/>
-    <path d="M48 76 L44 40 L74 62 Z" fill="currentColor"/>
-    <path d="M110 70 L116 38 L136 66 Z" fill="currentColor"/>
-    <path d="M52 70 L50 50 L66 62 Z" fill="#e9b7a0"/>
-    <circle cx="82" cy="96" r="42" fill="currentColor"/>
-    <path d="M62 98 Q70 106 78 98" fill="none" stroke="#3f2817" stroke-width="3.500" stroke-linecap="round"/>
-    <path d="M88 98 Q96 106 104 98" fill="none" stroke="#3f2817" stroke-width="3.500" stroke-linecap="round"/>
-    <circle cx="58" cy="112" r="7" fill="#e9b7a0" opacity=".7"/>
-    <circle cx="108" cy="112" r="7" fill="#e9b7a0" opacity=".7"/>
-    <path d="M78 108 H88 L83 114 Z" fill="#c9786a"/>
-    <ellipse cx="62" cy="146" rx="22" ry="9" fill="currentColor"/>
-    <ellipse cx="100" cy="148" rx="22" ry="9" fill="currentColor"/>
-    <g fill="#b8964f" font-family="Playfair Display, serif" font-weight="700">
-      <text x="140" y="46" font-size="22">z</text>
-      <text x="158" y="28" font-size="30">Z</text>
-      <text x="184" y="14" font-size="22">z</text>
-    </g>
-  </symbol>
-
-  <!-- Wajah kucing kecil -->
-  <symbol id="cat-face" viewBox="0 0 100 90">
-    <path d="M14 38 L12 6 L40 24 Z" fill="currentColor"/>
-    <path d="M86 38 L88 6 L60 24 Z" fill="currentColor"/>
-    <path d="M18 30 L17 15 L31 24 Z" fill="#e9b7a0"/>
-    <path d="M82 30 L83 15 L69 24 Z" fill="#e9b7a0"/>
-    <ellipse cx="50" cy="50" rx="40" ry="34" fill="currentColor"/>
-    <path d="M28 48 Q35 56 42 48" fill="none" stroke="#3f2817" stroke-width="3" stroke-linecap="round"/>
-    <path d="M58 48 Q65 56 72 48" fill="none" stroke="#3f2817" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="24" cy="58" r="6" fill="#e9b7a0" opacity=".7"/>
-    <circle cx="76" cy="58" r="6" fill="#e9b7a0" opacity=".7"/>
-    <path d="M45 56 H55 L50 62 Z" fill="#c9786a"/>
-    <path d="M50 62 Q45 69 40 65 M50 62 Q55 69 60 65" fill="none" stroke="#3f2817" stroke-width="2.200" stroke-linecap="round"/>
-  </symbol>
-</svg>
-
-
-<!-- =====================================================
-     NAVBAR (tetap di atas)
-     ===================================================== -->
-<header class="navbar">
-  <div class="nav-inner">
-    <!-- KIRI: Beranda & Testimoni -->
-    <nav class="nav-left">
-      <ul class="menu">
-        <li><button data-page="beranda" class="active"><svg class="paw"><use href="#paw"/></svg>Beranda</button></li>
-        <li><button data-page="testimoni"><svg class="paw"><use href="#paw"/></svg>Testimoni</button></li>
-      </ul>
+        <!-- Tautan kontak dan keranjang -->
+        <div class="nav-right">
+          <ul class="menu">
+            <li><a href="#">Kontak</a></li>
+          </ul>
+          <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
+            <svg><use href="assets/icons.svg#basket" /></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
     </nav>
 
-    <!-- TENGAH: nama toko -->
-    <button class="brand" data-page="beranda" aria-label="Ke beranda">
-      <svg class="cat"><use href="#cat-face"/></svg>
-      <span>Adun's Pet Care</span>
-    </button>
+    <main>
+      <div class="data-error" id="dataError" role="alert" hidden></div>
 
-    <!-- KANAN: Penjualan, Layanan & Keranjang -->
-    <div class="nav-right">
-      <ul class="menu">
-        <li><button data-page="penjualan"><svg class="paw"><use href="#paw"/></svg>Penjualan</button></li>
-        <li><button data-goto="layanan"><svg class="paw"><use href="#paw"/></svg>Layanan</button></li>
-      </ul>
-      <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
-        <svg><use href="#basket"/></svg>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </div>
-  </div>
-</header>
-
-
-<main>
-
-<!-- =====================================================
-     HALAMAN 1 : BERANDA
-     ===================================================== -->
-<section id="beranda" class="page active">
-
-  <div class="hero">
-    <!-- tapak kaki dekoratif -->
-    <svg class="float-paw" style="top:22%;left:9%;transform:rotate(-20deg)"><use href="#paw"/></svg>
-    <svg class="float-paw" style="top:34%;right:8%;transform:rotate(18deg)"><use href="#paw"/></svg>
-    <svg class="float-paw" style="top:58%;left:20%;transform:rotate(10deg);width:30px;height:30px"><use href="#paw"/></svg>
-    <svg class="float-paw" style="top:68%;right:24%;transform:rotate(-12deg);width:34px;height:34px"><use href="#paw"/></svg>
-
-    <div class="hero-content">
-      <div class="title-wrap">
-        <span class="welcome">Welcome to</span>
-        <h1>Adun's <em>Pet Care</em></h1>
-      </div>
-      <div class="divider"><svg><use href="#paw"/></svg></div>
-
-      <div class="hero-actions">
-        <button class="btn" data-page="penjualan"><svg><use href="#paw"/></svg>Lihat Penjualan</button>
-        <button class="btn ghost" data-page="testimoni"><svg><use href="#paw"/></svg>Baca Testimoni</button>
-      </div>
-    </div>
-
-    <svg class="cat hero-cat left" viewBox="0 0 200 230"><use href="#cat-sit"/></svg>
-    <svg class="cat hero-cat right" viewBox="0 0 260 170"><use href="#cat-sleep"/></svg>
-  </div>
-
-  <!-- Layanan -->
-  <div class="section" id="layanan">
-    <div class="section-title">
-      <span class="script">what we love to do</span>
-      <h2>Layanan Kami</h2>
-      <div class="orn"></div>
-    </div>
-    <div class="services">
-      <!-- EDIT: ubah nama & deskripsi layanan di sini -->
-      <div class="service"><div class="ico">🛁</div><h3>Grooming</h3><p>Mandi, sisir, dan potong kuku dengan lembut agar bulu tetap halus dan wangi.</p></div>
-      <div class="service"><div class="ico">🏡</div><h3>Penitipan</h3><p>Kamar nyaman dan hangat, diawasi setiap hari saat Anda bepergian.</p></div>
-      <div class="service"><div class="ico">💉</div><h3>Cek Kesehatan</h3><p>Pemeriksaan rutin dan pengingat vaksin untuk kucing &amp; anjing kesayangan.</p></div>
-      <div class="service"><div class="ico">🍽️</div><h3>Konsultasi Nutrisi</h3><p>Saran makanan sesuai usia, bobot, dan kebutuhan khusus hewan Anda.</p></div>
-    </div>
-  </div>
-
-  <!-- Tentang -->
-  <div class="section" style="padding-top:10px">
-    <div class="about">
-      <div class="cat-box"><svg class="cat" viewBox="0 0 200 230"><use href="#cat-sit"/></svg></div>
-      <div>
-        <h3>Cerita Adun's Pet Care</h3>
-        <!-- EDIT: ganti cerita toko Anda di sini -->
-        <p>Berawal dari kecintaan Adun pada kucing-kucing kecil di sekitar rumahnya, Adun's Pet Care hadir sebagai tempat yang tenang dan penuh kasih untuk merawat hewan peliharaan.</p>
-        <p>Kami percaya setiap makhluk berbulu pantas mendapat perawatan yang lembut, makanan yang baik, dan perlengkapan yang membuat hari-harinya nyaman.</p>
-        <br>
-        <button class="btn" data-page="penjualan"><svg><use href="#paw"/></svg>Belanja Sekarang</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- =====================================================
-     HALAMAN 2 : PENJUALAN
-     ===================================================== -->
-<section id="penjualan" class="page">
-  <div class="section page-top">
-    <div class="section-title">
-      <span class="script">treats &amp; care</span>
-      <h2>Penjualan</h2>
-      <div class="orn"></div>
-    </div>
-    <div class="filters" id="filters"></div>
-    <div class="products" id="products"></div>
-  </div>
-</section>
-
-
-<!-- =====================================================
-     HALAMAN 3 : TESTIMONI
-     ===================================================== -->
-<section id="testimoni" class="page">
-  <div class="section page-top">
-    <div class="section-title">
-      <span class="script">kind words</span>
-      <h2>Kata Mereka</h2>
-      <div class="orn"></div>
-    </div>
-    <div class="testi-grid" id="testiGrid"></div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <svg class="cat" viewBox="0 0 100 90"><use href="#cat-face"/></svg>
-  <div class="script">Adun's Pet Care</div>
-  <small>© <span id="year"></span> Adun's Pet Care · Dirawat dengan cinta 🐾</small>
-</footer>
-
-
-<!-- =====================================================
-     KERANJANG (drawer samping)
-     ===================================================== -->
-<div class="overlay" id="overlay"></div>
-<aside class="drawer" id="drawer" aria-label="Keranjang belanja">
-  <div class="drawer-head">
-    <h3>Keranjang Anda</h3>
-    <button class="close" id="closeCart" aria-label="Tutup keranjang">✕</button>
-  </div>
-  <div class="drawer-body" id="cartBody"></div>
-  <div class="drawer-foot" id="cartFoot">
-    <input type="text" id="custName" placeholder="Nama Anda (opsional)">
-    <textarea id="custNote" placeholder="Catatan / alamat pengiriman (opsional)"></textarea>
-    <div class="total"><span>Total</span><strong id="cartTotal">Rp 0</strong></div>
-    <button class="btn wa" id="waBtn">Pesan Sekarang via WhatsApp</button>
-    <button class="clear" id="clearCart">Kosongkan keranjang</button>
-  </div>
-</aside>
-
-<div class="toast" id="toast"><svg><use href="#paw"/></svg><span id="toastText"></span></div>
-
-
-<script>
-/* =====================================================
-   ★★★  PENGATURAN YANG BISA ANDA EDIT  ★★★
-   ===================================================== */
-
-/* --- GANTI NOMOR WHATSAPP DI SINI ---
-   Format: kode negara + nomor, TANPA tanda +, spasi, atau 0 di depan.
-   Contoh: nomor 0812-3456-7890  ->  "6281234567890"                  */
-const WHATSAPP_NUMBER = "6281234567890";
-
-/* Nama toko yang muncul di pesan WhatsApp */
-const SHOP_NAME = "Adun's Pet Care";
-
-/* --- DAFTAR PRODUK (data contoh) ---
-   id       : harus unik (angka berbeda untuk tiap produk)
-   name     : nama produk
-   category : "Perawatan", "Makanan", atau "Aksesori" (boleh tambah kategori baru)
-   price    : harga dalam Rupiah (angka saja, tanpa titik)
-   img      : alamat gambar. Ganti dengan foto Anda sendiri bila ada.
-              (picsum.photos/seed/xxx/600/450 -> ganti kata "xxx" untuk gambar lain)
-   desc     : deskripsi singkat                                        */
-const PRODUCTS = [
-  { id:1, name:"Shampoo Kucing Lembut",  category:"Perawatan", price:45000,  img:"https://picsum.photos/seed/shampoo-cat/600/450",  desc:"Shampoo hipoalergenik beraroma oatmeal, 250 ml." },
-  { id:2, name:"Sisir Bulu Kayu",        category:"Perawatan", price:32000,  img:"https://picsum.photos/seed/wood-comb/600/450",    desc:"Sisir bergagang kayu, lembut di kulit." },
-  { id:3, name:"Gunting Kuku Mungil",    category:"Perawatan", price:28000,  img:"https://picsum.photos/seed/nail-clipper/600/450", desc:"Aman dan presisi untuk kuku kecil." },
-  { id:4, name:"Makanan Kucing Salmon",  category:"Makanan",   price:89000,  img:"https://picsum.photos/seed/cat-food/600/450",     desc:"Dry food kaya omega-3, kemasan 1 kg." },
-  { id:5, name:"Snack Tuna Crunchy",     category:"Makanan",   price:18000,  img:"https://picsum.photos/seed/tuna-snack/600/450",   desc:"Camilan renyah isi krim tuna, 60 gr." },
-  { id:6, name:"Kalung Lonceng Klasik",  category:"Aksesori",  price:35000,  img:"https://picsum.photos/seed/cat-collar/600/450",   desc:"Kalung kulit dengan lonceng emas kecil." },
-  { id:7, name:"Bantal Tidur Hangat",    category:"Aksesori",  price:120000, img:"https://picsum.photos/seed/cat-bed/600/450",      desc:"Bantal empuk bermotif klasik, mudah dicuci." },
-  { id:8, name:"Mainan Tikus Katun",     category:"Aksesori",  price:22000,  img:"https://picsum.photos/seed/cat-toy/600/450",      desc:"Boneka tikus isi catnip yang disukai kucing." }
-];
-
-/* --- DAFTAR TESTIMONI ---
-   stars : jumlah bintang (1–5)                                       */
-const TESTIMONIALS = [
-  { name:"Rina Maharani", pet:"Pemilik Mochi",   stars:5, text:"Mochi biasanya takut mandi, tapi di sini dia pulang wangi dan tenang. Pelayanannya sabar dan penuh kasih sayang!" },
-  { name:"Budi Santoso",  pet:"Pemilik Oyen",    stars:5, text:"Makanan salmonnya langsung disukai Oyen. Pesan lewat WhatsApp mudah, barang sampai dengan rapi." },
-  { name:"Dewi Lestari",  pet:"Pemilik Nala",    stars:4, text:"Bantal tidurnya empuk dan motifnya cantik sekali. Nala sekarang tidur di situ setiap hari." },
-  { name:"Fikri Ramadhan",pet:"Pemilik Pipi",    stars:5, text:"Titip Pipi seminggu waktu mudik, dikirimi foto tiap hari. Tenang sekali rasanya. Terima kasih Adun!" },
-  { name:"Sari Wulandari",pet:"Pemilik Luna",    stars:5, text:"Tempatnya hangat dan bersih, kucing saya langsung betah. Pasti kembali lagi." }
-];
-
-
-/* =====================================================
-   KODE PROGRAM (tidak perlu diubah)
-   ===================================================== */
-const $ = (s, el=document) => el.querySelector(s);
-const $$ = (s, el=document) => [...el.querySelectorAll(s)];
-const rupiah = n => "Rp " + Number(n).toLocaleString("id-ID");
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ---------- Pindah halaman ---------- */
-function showPage(id){
-  if(!document.getElementById(id)) id = "beranda";
-  $$(".page").forEach(p => p.classList.toggle("active", p.id === id));
-  $$(".menu button").forEach(b => b.classList.toggle("active", b.dataset.page === id));
-  window.scrollTo({top:0, behavior:"smooth"});
-  try{ history.replaceState(null,"","#"+id); }catch(e){}
-}
-document.addEventListener("click", e => {
-  const t = e.target.closest("[data-page]");
-  if(t) showPage(t.dataset.page);
-  /* link "Layanan": buka Beranda lalu gulir ke bagian layanan */
-  if(e.target.closest("[data-goto]")){
-    showPage("beranda");
-    setTimeout(() => document.getElementById("layanan").scrollIntoView({behavior:"smooth"}), 120);
-  }
-});
-
-/* ---------- Produk ---------- */
-let activeCat = "Semua";
-function renderFilters(){
-  const cats = ["Semua", ...new Set(PRODUCTS.map(p => p.category))];
-  $("#filters").innerHTML = cats.map(c =>
-    `<button class="chip ${c===activeCat?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-}
-function renderProducts(){
-  const list = PRODUCTS.filter(p => activeCat==="Semua" || p.category===activeCat);
-  $("#products").innerHTML = list.map((p,i) => `
-    <article class="card" data-id="${p.id}" style="animation-delay:${i*60}ms">
-      <div class="img"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
-      <div class="body">
-        <span class="cat-tag">${esc(p.category)}</span>
-        <h3>${esc(p.name)}</h3>
-        <p class="desc">${esc(p.desc)}</p>
-        <div class="price">${rupiah(p.price)}</div>
-        <button class="btn" data-add="${p.id}">Tambah ke Keranjang</button>
-      </div>
-    </article>`).join("");
-}
-$("#filters").addEventListener("click", e => {
-  const b = e.target.closest("[data-cat]"); if(!b) return;
-  activeCat = b.dataset.cat; renderFilters(); renderProducts();
-});
-/* klik kartu ATAU tombol -> masuk keranjang */
-$("#products").addEventListener("click", e => {
-  const card = e.target.closest(".card"); if(!card) return;
-  addToCart(Number(card.dataset.id));
-});
-
-/* ---------- Testimoni ---------- */
-function renderTesti(){
-  $("#testiGrid").innerHTML = TESTIMONIALS.map((t,i) => `
-    <article class="testi">
-      <svg class="corner ${i%2? 'bl':'tr'}"><use href="#cat-face"/></svg>
-      <div class="stars">${"★".repeat(t.stars)}<span class="off">${"★".repeat(5-t.stars)}</span></div>
-      <p>${esc(t.text)}</p>
-      <div class="who">
-        <div class="avatar"><svg><use href="#paw"/></svg></div>
-        <div><strong>${esc(t.name)}</strong><small>${esc(t.pet)}</small></div>
-      </div>
-    </article>`).join("");
-}
-
-/* ---------- Keranjang ---------- */
-let cart = [];  // [{id, qty}]
-try{ cart = JSON.parse(localStorage.getItem("adun-cart")) || []; }catch(e){}
-const saveCart = () => { try{ localStorage.setItem("adun-cart", JSON.stringify(cart)); }catch(e){} };
-const findProduct = id => PRODUCTS.find(p => p.id === id);
-
-function addToCart(id){
-  const p = findProduct(id); if(!p) return;
-  const row = cart.find(c => c.id === id);
-  row ? row.qty++ : cart.push({id, qty:1});
-  saveCart(); renderCart();
-  toast(`“${p.name}” masuk ke keranjang`);
-  const btn = $("#cartBtn"); btn.classList.remove("bump"); void btn.offsetWidth; btn.classList.add("bump");
-}
-function changeQty(id, d){
-  const row = cart.find(c => c.id === id); if(!row) return;
-  row.qty += d;
-  if(row.qty <= 0) cart = cart.filter(c => c.id !== id);
-  saveCart(); renderCart();
-}
-function removeItem(id){ cart = cart.filter(c => c.id !== id); saveCart(); renderCart(); }
-
-function cartTotal(){ return cart.reduce((s,c) => s + (findProduct(c.id)?.price||0) * c.qty, 0); }
-
-function renderCart(){
-  const count = cart.reduce((s,c) => s + c.qty, 0);
-  $("#cartCount").textContent = count;
-  $("#cartTotal").textContent = rupiah(cartTotal());
-  $("#cartFoot").style.display = cart.length ? "block" : "none";
-
-  if(!cart.length){
-    $("#cartBody").innerHTML = `
-      <div class="empty">
-        <svg viewBox="0 0 260 170"><use href="#cat-sleep"/></svg>
-        <p>Keranjang masih kosong…<br>si kucing sedang tidur. 🐾</p>
-      </div>`;
-    return;
-  }
-  $("#cartBody").innerHTML = cart.map(c => {
-    const p = findProduct(c.id); if(!p) return "";
-    return `
-      <div class="item">
-        <img src="${esc(p.img)}" alt="">
-        <div>
-          <h4>${esc(p.name)}</h4>
-          <div class="p">${rupiah(p.price)} × ${c.qty} = <strong>${rupiah(p.price*c.qty)}</strong></div>
-          <div class="qty">
-            <button data-dec="${p.id}" aria-label="Kurangi">−</button>
-            <span>${c.qty}</span>
-            <button data-inc="${p.id}" aria-label="Tambah">+</button>
+      <!-- Beranda -->
+      <section id="beranda" class="page active">
+        <div class="hero">
+          <img class="hero-image" src="assets/beranda.jpeg" alt="" />
+          <div class="hero-content">
+            <h1>Adun's PetCare</h1>
           </div>
         </div>
-        <button class="rm" data-rm="${p.id}" aria-label="Hapus">🗑</button>
-      </div>`;
-  }).join("");
-}
-$("#cartBody").addEventListener("click", e => {
-  const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), rm = e.target.closest("[data-rm]");
-  if(inc) changeQty(Number(inc.dataset.inc), 1);
-  if(dec) changeQty(Number(dec.dataset.dec), -1);
-  if(rm)  removeItem(Number(rm.dataset.rm));
-});
-$("#clearCart").addEventListener("click", () => { cart = []; saveCart(); renderCart(); });
 
-/* buka / tutup keranjang */
-function openCart(){ $("#drawer").classList.add("open"); $("#overlay").classList.add("show"); }
-function closeCart(){ $("#drawer").classList.remove("open"); $("#overlay").classList.remove("show"); }
-$("#cartBtn").addEventListener("click", openCart);
-$("#closeCart").addEventListener("click", closeCart);
-$("#overlay").addEventListener("click", closeCart);
-document.addEventListener("keydown", e => { if(e.key === "Escape") closeCart(); });
+        <!-- Layanan -->
+        <section class="expertise" id="layanan">
+          <div class="expertise-panel">
+            <div class="expertise-title">
+              <h2>Sang Dokter punya<br />Keahlian</h2>
+            </div>
+            <div class="expertise-layout">
+              <div class="doctor-portrait">
+                <img
+                  src="assets/dokter-hewan.jpg"
+                  alt="Dokter hewan siap merawat hewan kesayangan"
+                />
+              </div>
+              <div class="expertise-orbit" aria-label="Keahlian dokter">
+                <article class="skill-bubble skill-nutrition">
+                  <span>1.</span>
+                  <h3>Konsultasi<br />Nutrisi</h3>
+                </article>
+                <article class="skill-bubble skill-hotel">
+                  <span>2.</span>
+                  <h3>Cat<br />Hotel</h3>
+                </article>
+                <article class="skill-bubble skill-grooming">
+                  <span>3.</span>
+                  <h3>Grooming</h3>
+                </article>
+                <article class="skill-bubble skill-health">
+                  <span>4.</span>
+                  <h3>Cek<br />Kesehatan</h3>
+                </article>
+                <article class="skill-bubble skill-mental">
+                  <span>5.</span>
+                  <h3>Cek<br />Mental</h3>
+                </article>
+                <article class="skill-bubble skill-operasi">
+                  <span>5.</span>
+                  <h3>Operasi<br />Bedah</h3>
+                </article>
+                <article class="skill-bubble skill-perawatan">
+                  <span>5.</span>
+                  <h3>Perawatan</h3>
+                </article>
+                <article class="skill-bubble skill-vaksin">
+                  <span>5.</span>
+                  <h3>Suntik<br />vaksin</h3>
+                </article>
+              </div>
+            </div>
+            <div class="partners-container">
+              <div class="partner-card">
+                <div class="card-image">
+                  <img src="gambar-smkpp.jpg" alt="SMK PP Saree" />
+                </div>
+                <h3>SMK PP SAREE</h3>
+                <p>
+                  Terjalin silaturahmi kerjasama antara SMK PP Saree dengan Adun
+                  PoC's dan penandatanganan MoU. Magang siswa Prodi Keuangan.
+                </p>
+              </div>
 
-/* ---------- Pesan via WhatsApp ---------- */
-$("#waBtn").addEventListener("click", () => {
-  if(!cart.length) return;
-  const name = $("#custName").value.trim();
-  const note = $("#custNote").value.trim();
+              <div class="partner-card">
+                <div class="card-image">
+                  <img src="gambar-drka.jpg" alt="DRKA Aceh" />
+                </div>
+                <h3>DRKA ACEH</h3>
+                <p>
+                  Perangkat Daerah Regional Adun's PoC dan Manajemen Hotel
+                  Hermes Aceh sebagai tempat penelitian & pengabdian masyarakat.
+                </p>
+              </div>
 
-  let msg = `Halo ${SHOP_NAME}! 🐾\n`;
-  if(name) msg += `Saya ${name}, `;
-  msg += `saya ingin memesan:\n\n`;
-  cart.forEach((c,i) => {
-    const p = findProduct(c.id); if(!p) return;
-    msg += `${i+1}. ${p.name} x${c.qty} — ${rupiah(p.price*c.qty)}\n`;
-  });
-  msg += `\nTotal: ${rupiah(cartTotal())}\n`;
-  if(note) msg += `\nCatatan: ${note}\n`;
-  msg += `\nTerima kasih!`;
+              <div class="partner-card">
+                <div class="card-image">
+                  <img src="gambar-edukasi.jpg" alt="Edukasi Cakincan" />
+                </div>
+                <h3>EDUKASI</h3>
+                <p>
+                  Edukasi tentang kesehatan dan kelestarian lingkungan hidup
+                  yang terbagi beberapa topik pembelajaran seperti kebersihan,
+                  kesehatan, dan lingkungan.
+                </p>
+              </div>
 
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
-});
+              <div class="partner-card">
+                <div class="card-image">
+                  <img src="gambar-operasional.jpg" alt="Operasional" />
+                </div>
+                <h3>OPERASIONAL</h3>
+                <p>
+                  Kelola keteraturan kegiatan operasional lembaga secara
+                  terstruktur dan terjadwal.
+                </p>
+              </div>
 
-/* ---------- Notifikasi kecil ---------- */
-let toastTimer;
-function toast(text){
-  $("#toastText").textContent = text;
-  const t = $("#toast"); t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
-}
+              <div class="partner-card">
+                <div class="card-image">
+                  <img
+                    src="assets/pdhi_aceh-removebg-preview.png"
+                    alt="Logo PDHI"
+                  />
+                </div>
+                <h3>PDHI</h3>
+                <p>
+                  Informasi dan edukasi seputar profesi dokter hewan serta
+                  kesehatan hewan.
+                </p>
+              </div>
 
-/* ---------- Mulai ---------- */
-$("#year").textContent = new Date().getFullYear();
-renderFilters(); renderProducts(); renderTesti(); renderCart();
-const startPage = location.hash.replace("#","");
-if(startPage && document.getElementById(startPage)) showPage(startPage);
-</script>
-</body>
+              <div class="partner-card">
+                <div class="card-image">
+                  <img
+                    src="assets/makanan_basah-removebg-preview-removebg-preview.png"
+                    alt="Makanan basah untuk kucing"
+                  />
+                </div>
+                <h3>KEBUTUHAN HEWAN</h3>
+                <p>
+                  Pilihan makanan dan perlengkapan untuk membantu memenuhi
+                  kebutuhan harian hewan kesayangan.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-section">
+            <div class="crown-wrapper">
+              <img src="assets/mahkota.svg" alt="" class="crown-image" />
+            </div>
+            <div class="cat-wrapper">
+              <img
+                src="assets/mukaKucing.svg"
+                alt="Kucing memakai mahkota"
+                class="cat-image"
+              />
+            </div>
+            <p class="crown-quote">"Tapi kami butuh Makan dulu"</p>
+          </div>
+        </section>
+
+        <section class="cat-shop">
+          <div class="cat-header">
+            <div class="cat-pattern"></div>
+            <div class="cat-medal">
+              <div class="medal-inner">
+                <span><img src="assets/belt.svg" alt=""></span>
+                <small>★</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="cat-container">
+            <h1 class="cat-title">Anda bisa membeli</h1>
+
+            <div class="cat-product-grid">
+              <div class="cat-product-card">
+                <div class="cat-product-image">
+                  <img src="assets/whiskas.png" alt="Whiskas Adult" />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Usia 1-6 bulan</span>
+                  <h3>Whiskas.</h3>
+                  <p>Makanan kucing berkualitas untuk pertumbuhan si kecil.</p>
+                  <div class="cat-price">Rp 15.000</div>
+                  <button class="cat-buy-button">Beli Sekarang</button>
+                </div>
+              </div>
+
+              <div class="cat-product-card">
+                <div class="cat-product-image">
+                  <img src="assets/whiskas.png" alt="Whiskas Junior" />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Usia 1-6 bulan</span>
+                  <h3>Whiskas Junior.</h3>
+                  <p>
+                    Nutrisi lengkap untuk kesehatan dan perkembangan kucing.
+                  </p>
+                  <div class="cat-price">Rp 18.000</div>
+                  <button class="cat-buy-button">Beli Sekarang</button>
+                </div>
+              </div>
+
+              <div class="cat-product-card">
+                <div class="cat-product-image">
+                  <img src="assets/whiskas.png" alt="Whiskas Tuna" />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Usia 1-6 bulan</span>
+                  <h3>Whiskas Tuna.</h3>
+                  <p>Pilihan makanan lezat dengan rasa ikan tuna.</p>
+                  <div class="cat-price">Rp 20.000</div>
+                  <button class="cat-buy-button">Beli Sekarang</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="section" style="padding-top: 10px">
+          <div class="about">
+            <div class="cat-box">
+              <svg class="cat" viewBox="0 0 200 230">
+                <use href="assets/icons.svg#cat-sit" />
+              </svg>
+            </div>
+            <div>
+              <h3>Cerita Adun's Pet Care</h3>
+              <p>
+                Berawal dari kecintaan Adun pada kucing-kucing kecil di sekitar
+                rumahnya, Adun's Pet Care hadir sebagai tempat yang tenang dan
+                penuh kasih untuk merawat hewan peliharaan.
+              </p>
+              <p>
+                Kami percaya setiap makhluk berbulu pantas mendapat perawatan
+                yang lembut, makanan yang baik, dan perlengkapan yang membuat
+                hari-harinya nyaman.
+              </p>
+              <br />
+              <button class="btn" data-page="penjualan">
+                <svg><use href="assets/icons.svg#paw" /></svg>
+                Belanja Sekarang
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Penjualan -->
+      <section id="penjualan" class="page">
+        <div class="section page-top">
+          <div class="section-title">
+            <span class="script">treats &amp; care</span>
+            <h2>Penjualan</h2>
+            <div class="orn"></div>
+          </div>
+          <div class="filters" id="filters"></div>
+          <div class="products" id="products"></div>
+        </div>
+      </section>
+
+      <!-- Testimoni -->
+      <section id="testimoni" class="page">
+        <div class="section page-top">
+          <div class="section-title">
+            <span class="script">kind words</span>
+            <h2>Kata Mereka</h2>
+            <div class="orn"></div>
+          </div>
+          <div class="testi-grid" id="testiGrid"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <svg class="cat" viewBox="0 0 100 90">
+        <use href="assets/icons.svg#cat-face" />
+      </svg>
+      <div class="script">Adun's Pet Care</div>
+      <small
+        >© <span id="year"></span> Adun's Pet Care · Dirawat dengan cinta
+        🐾</small
+      >
+    </footer>
+
+    <!-- Keranjang -->
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+      <div class="drawer-head">
+        <h3>Keranjang Anda</h3>
+        <button class="close" id="closeCart" aria-label="Tutup keranjang">
+          ✕
+        </button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot">
+        <input type="text" id="custName" placeholder="Nama Anda (opsional)" />
+        <textarea
+          id="custNote"
+          placeholder="Catatan / alamat pengiriman (opsional)"
+        ></textarea>
+        <div class="total">
+          <span>Total</span><strong id="cartTotal">Rp 0</strong>
+        </div>
+        <button class="btn wa" id="waBtn">Pesan Sekarang via WhatsApp</button>
+        <button class="clear" id="clearCart">Kosongkan keranjang</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast">
+      <svg><use href="assets/icons.svg#paw" /></svg><span id="toastText"></span>
+    </div>
+
+    <script src="js/app.js" defer></script>
+  </body>
 </html>
