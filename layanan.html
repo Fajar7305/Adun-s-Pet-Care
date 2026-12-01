@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Kenali layanan Adun's Pet Care: konsultasi nutrisi, cat hotel, grooming, pemeriksaan kesehatan, vaksinasi, dan perawatan hewan."
+    />
+    <title>Layanan | Adun's Pet Care</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <nav class="navbar active" aria-label="Navigasi utama">
+      <div class="nav-inner">
+        <details class="mobile-nav">
+          <summary aria-label="Buka menu navigasi">
+            <span class="hamburger-icon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </summary>
+          <ul class="mobile-menu-list">
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="layanan.html" aria-current="page">Layanan</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="#footer">Kontak</a></li>
+          </ul>
+        </details>
+
+        <div class="nav-left">
+          <ul class="menu">
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="layanan.html" aria-current="page">Layanan</a></li>
+            <li><a href="produk.html">Produk</a></li>
+          </ul>
+        </div>
+
+        <a class="brand" href="index.html" aria-label="Adun's Pet Care - Beranda">
+          <img src="assets/logo_toko.png" alt="Logo Adun's Pet Care" />
+        </a>
+
+        <div class="nav-right">
+          <ul class="menu">
+            <li><a href="#footer">Kontak</a></li>
+          </ul>
+          <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
+            <svg aria-hidden="true"><use href="assets/icons.svg#basket" /></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div class="data-error" id="dataError" role="alert" hidden></div>
+      <section class="cat-shop services-page" aria-labelledby="services-title">
+        <div class="cat-header" aria-hidden="true">
+          <div class="cat-pattern"></div>
+          <div class="cat-medal">
+            <div class="medal-inner">
+              <span><img src="assets/belt.svg" alt="" /></span>
+              <small>★</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-container">
+          <header class="section-title services-intro">
+            <span class="script">Perawatan penuh kasih</span>
+            <h1 class="cat-title" id="services-title">Layanan Adun's Pet Care</h1>
+            <p>
+              Setiap hewan punya kebutuhan yang berbeda. Kami menyediakan
+              berbagai layanan untuk membantu menjaga kesehatan, kebersihan,
+              dan kenyamanan hewan kesayangan Anda. Konsultasikan kebutuhan
+              hewan Anda bersama tim kami untuk menentukan perawatan yang tepat.
+            </p>
+          </header>
+
+          <div class="cat-product-grid services-grid">
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/konsultasi.png" alt="Konsultasi nutrisi hewan" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Konsultasi</span>
+                <h2>Konsultasi Nutrisi</h2>
+                <p>
+                  Diskusikan pilihan makanan, pola makan, dan kebutuhan nutrisi
+                  hewan sesuai usia serta kondisinya.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="101">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/penginapan.png" alt="Fasilitas penginapan kucing" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Penitipan</span>
+                <h2>Cat Hotel</h2>
+                <p>
+                  Tempat menginap untuk kucing saat Anda bepergian. Sampaikan
+                  kebiasaan dan kebutuhan khusus kucing sebelum penitipan.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="102">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/grooming.png" alt="Layanan grooming hewan" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Kebersihan</span>
+                <h2>Grooming</h2>
+                <p>
+                  Perawatan kebersihan dan kerapian bulu untuk membantu hewan
+                  merasa lebih nyaman. Jenis perawatan dapat disesuaikan dengan
+                  kondisi hewan.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="103">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/dokter-hewan.jpg" alt="Dokter hewan melakukan pemeriksaan" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Pemeriksaan</span>
+                <h2>Cek Kesehatan</h2>
+                <p>
+                  Pemeriksaan kondisi umum hewan dan konsultasi mengenai
+                  perubahan kesehatan yang Anda amati di rumah.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="104">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/konsultasi.png" alt="Konsultasi perilaku hewan" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Konsultasi</span>
+                <h2>Cek Mental &amp; Perilaku</h2>
+                <p>
+                  Ceritakan perubahan perilaku atau tanda stres yang terlihat
+                  agar kebutuhan dan langkah penanganan dapat dibicarakan.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="105">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/gambar-operasi.png" alt="Penanganan operasi hewan" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Tindakan medis</span>
+                <h2>Operasi Bedah</h2>
+                <p>
+                  Konsultasikan kondisi hewan untuk mendapatkan pemeriksaan
+                  dan penjelasan dokter mengenai kebutuhan tindakan bedah.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="106">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/dokter-hewan.jpg" alt="Perawatan hewan oleh dokter" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Perawatan</span>
+                <h2>Perawatan Hewan</h2>
+                <p>
+                  Tanyakan perawatan lanjutan dan panduan menjaga kenyamanan
+                  hewan berdasarkan hasil pemeriksaan serta saran dokter.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="107">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+
+            <article class="cat-product-card service-card">
+              <div class="cat-product-image">
+                <img src="assets/dokter-hewan.jpg" alt="Dokter hewan memberikan vaksinasi" loading="lazy" />
+              </div>
+              <div class="cat-product-info">
+                <span class="cat-age">Pencegahan</span>
+                <h2>Suntik Vaksin</h2>
+                <p>
+                  Tanyakan jadwal dan jenis vaksin yang sesuai. Dokter akan
+                  mempertimbangkan kondisi serta riwayat kesehatan hewan.
+                </p>
+                <button class="cat-buy-button" type="button" data-add="108">
+                  Tambah ke Keranjang
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <p class="services-note">
+            Layanan dan tindakan medis diberikan setelah kebutuhan serta kondisi
+            hewan dikonsultasikan. Hubungi kami untuk informasi jadwal dan
+            ketersediaan.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <svg class="cat" viewBox="0 0 100 90" aria-hidden="true">
+        <use href="assets/icons.svg#cat-face" />
+      </svg>
+      <div class="footer-content">
+        <h2 class="footer-trust">Dipercaya<br />sejak <span>2022</span></h2>
+        <div class="footer-contact">
+          <p>Tiktok: @adunpetcare</p>
+          <p>Instagram: @adunpetcare</p>
+          <p>Email: muhammadfajar7305@gmail.com</p>
+          <p>WhatsApp: 0852-2086-8026</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+      <div class="drawer-head">
+        <h3>Keranjang Anda</h3>
+        <button class="close" id="closeCart" aria-label="Tutup keranjang">
+          ✕
+        </button>
+      </div>
+      <p class="cart-happy-note">
+        Pasti kucing Anda sedang menunggu produk ini dan akan menerimanya dengan bahagia 😊
+      </p>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot">
+        <input type="text" id="custName" placeholder="Nama Anda (opsional)" />
+        <textarea
+          id="custNote"
+          placeholder="Catatan / alamat pengiriman (opsional)"
+        ></textarea>
+        <div class="total">
+          <span id="cartTotalLabel">Total</span><strong id="cartTotal">Rp 0</strong>
+        </div>
+        <p class="cart-note" id="cartNote" hidden>
+          Harga layanan dikonfirmasi melalui WhatsApp dan belum termasuk dalam subtotal produk.
+        </p>
+        <button class="btn wa" id="waBtn">Pesan Sekarang via WhatsApp</button>
+        <button class="clear" id="clearCart">Kosongkan keranjang</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg aria-hidden="true"><use href="assets/icons.svg#paw" /></svg>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

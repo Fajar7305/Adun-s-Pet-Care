@@ -20,24 +20,37 @@
     <!-- Navigasi -->
     <nav class="navbar">
       <div class="nav-inner">
+        <details class="mobile-nav">
+          <summary aria-label="Buka menu navigasi">
+            <span class="hamburger-icon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </summary>
+          <ul class="mobile-menu-list">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="produk.html">Produk</a></li>
+          </ul>
+        </details>
+
         <!-- Tautan navigasi placeholder -->
         <div class="nav-left">
           <ul class="menu">
-            <li><a href="#">Tentang</a></li>
-            <li><a href="#">Layanan</a></li>
-            <li><a href="#">Produk</a></li>
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="produk.html">Produk</a></li>
           </ul>
         </div>
 
         <!-- Logo toko -->
-        <a class="brand" href="#" aria-label="Adun's Pet Care">
+        <a class="brand" href="#beranda" aria-label="Adun's Pet Care">
           <img src="assets/logo_toko.png" alt="Logo Adun's Pet Care" />
         </a>
 
         <!-- Tautan kontak dan keranjang -->
         <div class="nav-right">
           <ul class="menu">
-            <li><a href="#">Kontak</a></li>
+            <li><a href="#footer">Kontak</a></li>
           </ul>
           <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
             <svg><use href="assets/icons.svg#basket" /></svg>
@@ -94,23 +107,28 @@
                   <h3>Cek<br />Mental</h3>
                 </article>
                 <article class="skill-bubble skill-operasi">
-                  <span>5.</span>
+                  <span>6.</span>
                   <h3>Operasi<br />Bedah</h3>
                 </article>
                 <article class="skill-bubble skill-perawatan">
-                  <span>5.</span>
+                  <span>7.</span>
                   <h3>Perawatan</h3>
                 </article>
                 <article class="skill-bubble skill-vaksin">
-                  <span>5.</span>
-                  <h3>Suntik<br />vaksin</h3>
+                  <span>8.</span>
+                  <h3>Suntik<br />Vaksin</h3>
                 </article>
               </div>
+            </div>
+            <div class="certification-strip" role="group" aria-label="Sertifikasi">
+              <img src="assets/serf_pdhi.png" alt="PDHI Cabang Aceh" />
+              <img src="assets/serf_smkSaree.png" alt="SMK PP Negeri Saree" />
+              <img src="assets/serf_drka.png" alt="DRKA Aceh" />
             </div>
             <div class="partners-container">
               <div class="partner-card">
                 <div class="card-image">
-                  <img src="gambar-smkpp.jpg" alt="SMK PP Saree" />
+                  <img src="assets/gambar-smkpp.png" alt="SMK PP Saree" />
                 </div>
                 <h3>SMK PP SAREE</h3>
                 <p>
@@ -121,7 +139,7 @@
 
               <div class="partner-card">
                 <div class="card-image">
-                  <img src="gambar-drka.jpg" alt="DRKA Aceh" />
+                  <img src="assets/gambar-drka.png" alt="DRKA Aceh" />
                 </div>
                 <h3>DRKA ACEH</h3>
                 <p>
@@ -132,7 +150,7 @@
 
               <div class="partner-card">
                 <div class="card-image">
-                  <img src="gambar-edukasi.jpg" alt="Edukasi Cakincan" />
+                  <img src="assets/gambar-edukasi.png" alt="Edukasi Cakincan" />
                 </div>
                 <h3>EDUKASI</h3>
                 <p>
@@ -144,9 +162,9 @@
 
               <div class="partner-card">
                 <div class="card-image">
-                  <img src="gambar-operasional.jpg" alt="Operasional" />
+                  <img src="assets/gambar-operasi.png" alt="Operasional" />
                 </div>
-                <h3>OPERASIONAL</h3>
+                <h3>OPERASI</h3>
                 <p>
                   Kelola keteraturan kegiatan operasional lembaga secara
                   terstruktur dan terjadwal.
@@ -156,11 +174,11 @@
               <div class="partner-card">
                 <div class="card-image">
                   <img
-                    src="assets/pdhi_aceh-removebg-preview.png"
-                    alt="Logo PDHI"
+                    src="assets/pengananan.png"
+                    alt="Logo Pengananan Khusus"
                   />
                 </div>
-                <h3>PDHI</h3>
+                <h3>Pengananan Khusus</h3>
                 <p>
                   Informasi dan edukasi seputar profesi dokter hewan serta
                   kesehatan hewan.
@@ -170,11 +188,11 @@
               <div class="partner-card">
                 <div class="card-image">
                   <img
-                    src="assets/makanan_basah-removebg-preview-removebg-preview.png"
+                    src="assets/pdhi_aceh-removebg.png"
                     alt="Makanan basah untuk kucing"
                   />
                 </div>
-                <h3>KEBUTUHAN HEWAN</h3>
+                <h3>PDHI</h3>
                 <p>
                   Pilihan makanan dan perlengkapan untuk membantu memenuhi
                   kebutuhan harian hewan kesayangan.
@@ -184,15 +202,17 @@
           </div>
 
           <div class="hero-section">
-            <div class="crown-wrapper">
-              <img src="assets/mahkota.svg" alt="" class="crown-image" />
-            </div>
-            <div class="cat-wrapper">
-              <img
-                src="assets/mukaKucing.svg"
-                alt="Kucing memakai mahkota"
-                class="cat-image"
-              />
+            <div class="hero-portrait">
+              <div class="cat-wrapper">
+                <img
+                  src="assets/mukaKucing.svg"
+                  alt="Kucing memakai mahkota"
+                  class="cat-image"
+                />
+              </div>
+              <div class="crown-wrapper">
+                <img src="assets/mahkota.svg" alt="" class="crown-image" />
+              </div>
             </div>
             <p class="crown-quote">"Tapi kami butuh Makan dulu"</p>
           </div>
@@ -215,7 +235,7 @@
             <div class="cat-product-grid">
               <div class="cat-product-card">
                 <div class="cat-product-image">
-                  <img src="assets/whiskas.png" alt="Whiskas Adult" />
+                  <img src="assets/makanan_basah-removebg.png" alt="Whiskas Adult" />
                 </div>
                 <div class="cat-product-info">
                   <span class="cat-age">Usia 1-6 bulan</span>
@@ -228,7 +248,7 @@
 
               <div class="cat-product-card">
                 <div class="cat-product-image">
-                  <img src="assets/whiskas.png" alt="Whiskas Junior" />
+                  <img src="assets/makanan_basah-removebg.png" alt="Whiskas Junior" />
                 </div>
                 <div class="cat-product-info">
                   <span class="cat-age">Usia 1-6 bulan</span>
@@ -243,7 +263,7 @@
 
               <div class="cat-product-card">
                 <div class="cat-product-image">
-                  <img src="assets/whiskas.png" alt="Whiskas Tuna" />
+                  <img src="assets/makanan_basah-removebg.png" alt="Whiskas Tuna" />
                 </div>
                 <div class="cat-product-info">
                   <span class="cat-age">Usia 1-6 bulan</span>
@@ -254,74 +274,78 @@
                 </div>
               </div>
             </div>
+            <button class="btn-product" data-page="penjualan">
+              Lihat Semua Produk
+            </button>
+          </div>
+
+                    <div class="cat-container">
+            <h1 class="cat-title">Tersedia Layanan</h1>
+
+            <div class="cat-product-grid">
+              <div class="cat-product-card">
+                <div class="cat-product-image">
+                  <img src="assets/grooming.png" alt="Whiskas Adult" />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Usia 1-6 bulan</span>
+                  <h3>Grooming</h3>
+                  <p>Makanan kucing berkualitas untuk pertumbuhan si kecil.</p>
+                  <div class="cat-price">Rp 15.000</div>
+                  <button class="cat-buy-button">Beli Sekarang</button>
+                </div>
+              </div>
+
+              <div class="cat-product-card">
+                <div class="cat-product-image">
+                  <img src="assets/penginapan.png" alt="Whiskas Junior" />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Usia 1-6 bulan</span>
+                  <h3>Penginapan</h3>
+                  <p>
+                    Nutrisi lengkap untuk kesehatan dan perkembangan kucing.
+                  </p>
+                  <div class="cat-price">Rp 18.000</div>
+                  <button class="cat-buy-button">Beli Sekarang</button>
+                </div>
+              </div>
+
+              <div class="cat-product-card">
+                <div class="cat-product-image">
+                  <img src="assets/konsultasi.png" alt="Whiskas Tuna" />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Usia 1-6 bulan</span>
+                  <h3>Konsultasi</h3>
+                  <p>Pilihan makanan lezat dengan rasa ikan tuna.</p>
+                  <div class="cat-price">Rp 20.000</div>
+                  <button class="cat-buy-button">Beli Sekarang</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn-product" data-page="penjualan">
+              Lihat Semua Layanan
+            </button>
           </div>
         </section>
-
-        <div class="section" style="padding-top: 10px">
-          <div class="about">
-            <div class="cat-box">
-              <svg class="cat" viewBox="0 0 200 230">
-                <use href="assets/icons.svg#cat-sit" />
-              </svg>
-            </div>
-            <div>
-              <h3>Cerita Adun's Pet Care</h3>
-              <p>
-                Berawal dari kecintaan Adun pada kucing-kucing kecil di sekitar
-                rumahnya, Adun's Pet Care hadir sebagai tempat yang tenang dan
-                penuh kasih untuk merawat hewan peliharaan.
-              </p>
-              <p>
-                Kami percaya setiap makhluk berbulu pantas mendapat perawatan
-                yang lembut, makanan yang baik, dan perlengkapan yang membuat
-                hari-harinya nyaman.
-              </p>
-              <br />
-              <button class="btn" data-page="penjualan">
-                <svg><use href="assets/icons.svg#paw" /></svg>
-                Belanja Sekarang
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Penjualan -->
-      <section id="penjualan" class="page">
-        <div class="section page-top">
-          <div class="section-title">
-            <span class="script">treats &amp; care</span>
-            <h2>Penjualan</h2>
-            <div class="orn"></div>
-          </div>
-          <div class="filters" id="filters"></div>
-          <div class="products" id="products"></div>
-        </div>
-      </section>
-
-      <!-- Testimoni -->
-      <section id="testimoni" class="page">
-        <div class="section page-top">
-          <div class="section-title">
-            <span class="script">kind words</span>
-            <h2>Kata Mereka</h2>
-            <div class="orn"></div>
-          </div>
-          <div class="testi-grid" id="testiGrid"></div>
-        </div>
       </section>
 
     </main>
 
-    <footer>
+    <footer id="footer">
       <svg class="cat" viewBox="0 0 100 90">
         <use href="assets/icons.svg#cat-face" />
       </svg>
-      <div class="script">Adun's Pet Care</div>
-      <small
-        >© <span id="year"></span> Adun's Pet Care · Dirawat dengan cinta
-        🐾</small
-      >
+      <div class="footer-content">
+        <h2 class="footer-trust">Dipercaya<br />sejak <span>2022</span></h2>
+        <div class="footer-contact">
+          <p>Tiktok: @adunpetcare</p>
+          <p>Instagram: @adunpetcare</p>
+          <p>Email: muhammadfajar7305@gmail.com</p>
+          <p>WhatsApp: 0852-2086-8026</p>
+        </div>
+      </div>
     </footer>
 
     <!-- Keranjang -->
@@ -333,6 +357,9 @@
           ✕
         </button>
       </div>
+      <p class="cart-happy-note">
+        Pasti kucing Anda sedang menunggu produk ini dan akan menerimanya dengan bahagia 😊
+      </p>
       <div class="drawer-body" id="cartBody"></div>
       <div class="drawer-foot" id="cartFoot">
         <input type="text" id="custName" placeholder="Nama Anda (opsional)" />
@@ -341,8 +368,11 @@
           placeholder="Catatan / alamat pengiriman (opsional)"
         ></textarea>
         <div class="total">
-          <span>Total</span><strong id="cartTotal">Rp 0</strong>
+          <span id="cartTotalLabel">Total</span><strong id="cartTotal">Rp 0</strong>
         </div>
+        <p class="cart-note" id="cartNote" hidden>
+          Harga layanan dikonfirmasi melalui WhatsApp dan belum termasuk dalam subtotal produk.
+        </p>
         <button class="btn wa" id="waBtn">Pesan Sekarang via WhatsApp</button>
         <button class="clear" id="clearCart">Kosongkan keranjang</button>
       </div>

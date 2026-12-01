@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Temukan makanan, produk perawatan, dan aksesori hewan di Adun's Pet Care."
+    />
+    <title>Produk | Adun's Pet Care</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <nav class="navbar active" aria-label="Navigasi utama">
+      <div class="nav-inner">
+        <details class="mobile-nav">
+          <summary aria-label="Buka menu navigasi">
+            <span class="hamburger-icon" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+          </summary>
+          <ul class="mobile-menu-list">
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="produk.html" aria-current="page">Produk</a></li>
+            <li><a href="#footer">Kontak</a></li>
+          </ul>
+        </details>
+
+        <div class="nav-left">
+          <ul class="menu">
+            <li><a href="index.html#beranda">Beranda</a></li>
+            <li><a href="layanan.html">Layanan</a></li>
+            <li><a href="produk.html" aria-current="page">Produk</a></li>
+          </ul>
+        </div>
+
+        <a class="brand" href="index.html" aria-label="Adun's Pet Care - Beranda">
+          <img src="assets/logo_toko.png" alt="Logo Adun's Pet Care" />
+        </a>
+
+        <div class="nav-right">
+          <ul class="menu">
+            <li><a href="#footer">Kontak</a></li>
+          </ul>
+          <button class="cart-btn" id="cartBtn" aria-label="Buka keranjang">
+            <svg aria-hidden="true"><use href="assets/icons.svg#basket" /></svg>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div class="data-error" id="dataError" role="alert" hidden></div>
+
+      <section class="cat-shop products-page" aria-labelledby="products-title">
+        <div class="cat-header" aria-hidden="true">
+          <div class="cat-pattern"></div>
+          <div class="cat-medal">
+            <div class="medal-inner">
+              <span><img src="assets/belt.svg" alt="" /></span>
+              <small>★</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="cat-container">
+          <header class="section-title product-intro">
+            <span class="script">Pilihan untuk sahabat berbulu</span>
+            <h1 class="cat-title" id="products-title">Produk Adun's Pet Care</h1>
+            <p>
+              Temukan makanan, kebutuhan perawatan, dan aksesori untuk menemani
+              keseharian hewan kesayangan. Gunakan kategori di katalog untuk
+              menemukan produk yang Anda cari.
+            </p>
+          </header>
+
+          <section class="featured-products" aria-labelledby="featured-title">
+            <div class="cat-product-grid">
+              <article class="cat-product-card featured-card">
+                <div class="cat-product-image">
+                  <img
+                    src="assets/makanan_basah-removebg.png"
+                    alt="Makanan kucing Whiskas Adult"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Varian dewasa</span>
+                  <h3>Whiskas Adult</h3>
+                  <p>
+                    Makanan kucing berkualitas. Periksa petunjuk usia dan takaran
+                    saji pada kemasan sebelum diberikan.
+                  </p>
+                  <div class="cat-price">Rp 15.000</div>
+                  <button class="cat-buy-button" type="button" data-add="9">
+                    Tambah ke Keranjang
+                  </button>
+                </div>
+              </article>
+
+              <article class="cat-product-card featured-card">
+                <div class="cat-product-image">
+                  <img
+                    src="assets/makanan_basah-removebg.png"
+                    alt="Makanan kucing Whiskas Junior"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Varian junior</span>
+                  <h3>Whiskas Junior</h3>
+                  <p>
+                    Nutrisi untuk mendukung kesehatan dan perkembangan kucing.
+                    Ikuti panduan pemberian pada kemasan.
+                  </p>
+                  <div class="cat-price">Rp 18.000</div>
+                  <button class="cat-buy-button" type="button" data-add="10">
+                    Tambah ke Keranjang
+                  </button>
+                </div>
+              </article>
+
+              <article class="cat-product-card featured-card">
+                <div class="cat-product-image">
+                  <img
+                    src="assets/makanan_basah-removebg.png"
+                    alt="Makanan kucing Whiskas Tuna"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Rasa tuna</span>
+                  <h3>Whiskas Tuna</h3>
+                  <p>
+                    Pilihan makanan dengan rasa ikan tuna untuk melengkapi
+                    pilihan menu kucing Anda.
+                  </p>
+                  <div class="cat-price">Rp 20.000</div>
+                  <button class="cat-buy-button" type="button" data-add="11">
+                    Tambah ke Keranjang
+                  </button>
+                </div>
+              </article>
+              <article class="cat-product-card featured-card">
+                <div class="cat-product-image">
+                  <img
+                    src="assets/makanan_basah-removebg.png"
+                    alt="Makanan kucing Whiskas Tuna"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Rasa tuna</span>
+                  <h3>Whiskas Tuna</h3>
+                  <p>
+                    Pilihan makanan dengan rasa ikan tuna untuk melengkapi
+                    pilihan menu kucing Anda.
+                  </p>
+                  <div class="cat-price">Rp 20.000</div>
+                  <button class="cat-buy-button" type="button" data-add="11">
+                    Tambah ke Keranjang
+                  </button>
+                </div>
+              </article>
+              <article class="cat-product-card featured-card">
+                <div class="cat-product-image">
+                  <img
+                    src="assets/makanan_basah-removebg.png"
+                    alt="Makanan kucing Whiskas Tuna"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Rasa tuna</span>
+                  <h3>Whiskas Tuna</h3>
+                  <p>
+                    Pilihan makanan dengan rasa ikan tuna untuk melengkapi
+                    pilihan menu kucing Anda.
+                  </p>
+                  <div class="cat-price">Rp 20.000</div>
+                  <button class="cat-buy-button" type="button" data-add="11">
+                    Tambah ke Keranjang
+                  </button>
+                </div>
+              </article>
+              <article class="cat-product-card featured-card">
+                <div class="cat-product-image">
+                  <img
+                    src="assets/makanan_basah-removebg.png"
+                    alt="Makanan kucing Whiskas Tuna"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cat-product-info">
+                  <span class="cat-age">Rasa tuna</span>
+                  <h3>Whiskas Tuna</h3>
+                  <p>
+                    Pilihan makanan dengan rasa ikan tuna untuk melengkapi
+                    pilihan menu kucing Anda.
+                  </p>
+                  <div class="cat-price">Rp 20.000</div>
+                  <button class="cat-buy-button" type="button" data-add="11">
+                    Tambah ke Keranjang
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <svg class="cat" viewBox="0 0 100 90" aria-hidden="true">
+        <use href="assets/icons.svg#cat-face" />
+      </svg>
+      <div class="footer-content">
+        <h2 class="footer-trust">Dipercaya<br />sejak <span>2022</span></h2>
+        <div class="footer-contact">
+          <p>Tiktok: @adunpetcare</p>
+          <p>Instagram: @adunpetcare</p>
+          <p>Email: muhammadfajar7305@gmail.com</p>
+          <p>WhatsApp: 0852-2086-8026</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="overlay" id="overlay"></div>
+    <aside class="drawer" id="drawer" aria-label="Keranjang belanja">
+      <div class="drawer-head">
+        <h3>Keranjang Anda</h3>
+        <button class="close" id="closeCart" aria-label="Tutup keranjang">
+          ✕
+        </button>
+      </div>
+      <p class="cart-happy-note">
+        Pasti kucing Anda sedang menunggu produk ini dan akan menerimanya dengan bahagia 😊
+      </p>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFoot">
+        <input type="text" id="custName" placeholder="Nama Anda (opsional)" />
+        <textarea
+          id="custNote"
+          placeholder="Catatan / alamat pengiriman (opsional)"
+        ></textarea>
+        <div class="total">
+          <span id="cartTotalLabel">Total</span><strong id="cartTotal">Rp 0</strong>
+        </div>
+        <p class="cart-note" id="cartNote" hidden>
+          Harga layanan dikonfirmasi melalui WhatsApp dan belum termasuk dalam subtotal produk.
+        </p>
+        <button class="btn wa" id="waBtn">Pesan Sekarang via WhatsApp</button>
+        <button class="clear" id="clearCart">Kosongkan keranjang</button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg aria-hidden="true"><use href="assets/icons.svg#paw" /></svg>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
